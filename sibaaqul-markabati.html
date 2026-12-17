@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>سِبَاقُ الْمَرْكَبَاتِ - Balap Kendaraan</title>
+<meta name="claude:search" content="Game edukasi Bahasa Arab untuk MI: balap kendaraan dua pemain dalam satu perangkat. Pemain menjawab nama kendaraan dalam bahasa Arab (10 ronde, 10 detik per soal). Tampilan pastel ceria dengan ilustrasi kendaraan SVG. Mirip game kuis balapan anak.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf6e3;--card:#fff;--tx:#2b3a42;--g:#a8d8b9;--b:#a9cdf0;--y:#ffe08a;--o:#ffb870;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#fdf6e3;--tx:#2b3a42}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,Arial,sans-serif;min-height:100vh}
+#app{max-width:900px;margin:auto;padding:12px}
+h1{margin:6px 0;text-align:center;font-size:1.4rem}
+.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl}
+.card{background:var(--card);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 3px 0 #0001}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:260px}
+input{width:100%;padding:10px;border:2px solid #cde;border-radius:10px;font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+.vb{background:#fff;border:3px solid #dde;border-radius:12px;padding:4px;cursor:pointer;font-size:.7rem}
+.vb svg{width:100%;height:auto}.p0 .vb.sel{border-color:#4caf7a;background:#e6f6ec}.p1 .vb.sel{border-color:#3b8fd9;background:#e6f1fc}
+button.main{background:var(--o);border:0;border-radius:14px;padding:12px 22px;font-size:1.1rem;font-weight:700;cursor:pointer;color:#3a2200}
+button.main:disabled{opacity:.4;cursor:not-allowed}
+.lane{position:relative;height:70px;border-radius:12px;margin:6px 0;overflow:hidden;border:3px solid #fff}
+.lane.l0{background:var(--g)}.lane.l1{background:var(--b)}
+.lane:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed #fff9}
+.start,.fin{position:absolute;top:0;bottom:0;font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.start{left:0;width:26px;background:#fff7;writing-mode:vertical-rl}
+.fin{right:0;width:30px;background:repeating-conic-gradient(#222 0 25%,#fff 0 50%) 0 0/12px 12px;color:transparent}
+.car{position:absolute;top:8px;width:68px;transition:left .8s ease-in-out;left:30px}
+.car svg{width:100%;height:auto}
+.nm{font-weight:700;font-size:.9rem;display:flex;justify-content:space-between}
+.bar{height:10px;background:#0002;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--o);transition:width .8s}
+.q{text-align:center}.q .pic{width:150px;margin:auto}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.opt{font-family:Amiri,serif;font-size:1.7rem;padding:12px 4px;border:3px solid #dde;border-radius:14px;background:#fff;cursor:pointer;direction:rtl}
+.opt.ok{background:#b9ecc8;border-color:#3a9d5d}.opt.no{background:#fbc4c4;border-color:#d04a4a}.opt:disabled{cursor:default}
+.tm{height:12px;background:#0002;border-radius:8px;overflow:hidden}.tm i{display:block;height:100%;background:#4caf7a;transition:width 1s linear}
+.tm.low i{background:#e0533d}
+.fb{margin-top:10px;padding:10px;border-radius:12px;background:#fff6d6}
+.win{text-align:center}.win h2{font-size:1.5rem;margin:6px}
+.flag{height:26px;background:repeating-conic-gradient(#222 0 25%,#fff 0 50%) 0 0/26px 26px;border-radius:6px;margin:8px 0}
+.bounce{width:140px;margin:auto;animation:bn 1s infinite alternate}@keyframes bn{to{transform:translateY(-14px) rotate(-3deg)}}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #0001;text-align:center}
+.wh{animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob .9s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-1.6px)}}
+.prop{animation:pr .12s linear infinite alternate}@keyframes pr{from{transform:scaleY(1)}to{transform:scaleY(.25)}}
+.puff{animation:puff 1.6s ease-out infinite}@keyframes puff{0%{transform:translate(0,0) scale(.5);opacity:.9}100%{transform:translate(-8px,-7px) scale(1.6);opacity:0}}
+.wv{animation:wv 1s linear infinite}@keyframes wv{to{transform:translateX(-8px)}}
+.blk{animation:bl .5s steps(1) infinite}.blk2{animation:bl .5s steps(1) infinite .25s}@keyframes bl{50%{opacity:.15}}
+.car svg{filter:drop-shadow(0 3px 2px #0003)}.vb svg,.pic svg,.bounce svg{overflow:visible}
+.cl{animation:cl 3.5s ease-in-out infinite alternate}@keyframes cl{to{transform:translateX(-7px)}}
+.opt,.opt.ok,.opt.no,.opt:disabled{color:#000!important;font-weight:700;-webkit-text-stroke:.7px #000;font-size:1.9rem}
+</style></head><body><div id="app"></div>
+<script>
+const W=(x,y=32,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#444" stroke="#222"/><circle cx="${x}" cy="${y}" r="${r/2.2}" fill="#ccc"/>`;
+const st='stroke="#345" stroke-width="1.5"';
+const sv=c=>`<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg">${c}</svg>`;
+const car=(f,x='')=>`<path d="M6 30V22l6-2 8-8h18l8 8 8 2v8z" fill="${f}" ${st}/><path d="M22 14h8v7H17zM33 14h5l6 7H33z" fill="#cfeaff"/>${x}${W(18)}${W(48)}`;
+const V=[
+{ar:"طَائِرَةٌ",la:"Thaairatun",id:"Pesawat terbang",s:sv(`<ellipse cx="32" cy="20" rx="27" ry="5.5" fill="#fff" ${st}/><path d="M28 20L19 4h8l11 16zM28 20L19 36h8l11-16z" fill="#4da6e0" ${st}/><path d="M54 18l6-9v11z" fill="#f5a623" ${st}/><circle cx="46" cy="19" r="1.6" fill="#4da6e0"/><circle cx="52" cy="19" r="1.6" fill="#4da6e0"/>`)},
+{ar:"سَيَّارَةٌ",la:"Sayyaaratun",id:"Mobil",s:sv(car("#e8553d"))},
+{ar:"قِطَارٌ",la:"Qithorun",id:"Kereta api",s:sv(`<rect x="4" y="10" width="50" height="22" rx="4" fill="#3b8fd9" ${st}/><path d="M54 14h6v18H54z" fill="#f2a43a" ${st}/><rect x="9" y="5" width="7" height="6" fill="#555"/><rect x="9" y="15" width="8" height="7" fill="#fff"/><rect x="22" y="15" width="8" height="7" fill="#fff"/><rect x="35" y="15" width="8" height="7" fill="#fff"/>${W(14,34,4)}${W(30,34,4)}${W(46,34,4)}`)},
+{ar:"دَرَّاجَةٌ",la:"Darraajatun",id:"Sepeda",s:sv(`<g fill="none" stroke="#345" stroke-width="2"><circle cx="14" cy="28" r="9"/><circle cx="50" cy="28" r="9"/><path d="M14 28l10-14h14l-8 14zM38 14l12 14M22 11h8M38 14l-3-4h5" stroke="#e8553d"/></g>`)},
+{ar:"دَرَّاجَةٌ نَارِيَّةٌ",la:"Darrojatun nariyyatun",id:"Sepeda motor",s:sv(`${W(14,29,7)}${W(50,29,7)}<path d="M14 29l14-10h14l8 10M26 19l-4-6h-5M40 19l4-7h6" fill="none" ${st}/><rect x="26" y="16" width="15" height="8" rx="3" fill="#e8553d" ${st}/>`)},
+{ar:"شَاحِنَةٌ",la:"Syaakhinatun",id:"Truk",s:sv(`<rect x="3" y="8" width="36" height="22" fill="#f5a623" ${st}/><path d="M39 14h12l9 9v7H39z" fill="#3b8fd9" ${st}/><path d="M43 17h7l4 6H43z" fill="#cfeaff"/>${W(13)}${W(29)}${W(51)}`)},
+{ar:"سَفِينَةٌ",la:"Safiinatun",id:"Kapal",s:sv(`<path d="M4 26h56l-8 10H12z" fill="#e8553d" ${st}/><rect x="16" y="14" width="28" height="12" fill="#fff" ${st}/><rect x="24" y="6" width="8" height="8" fill="#f5a623" ${st}/><circle cx="22" cy="20" r="2" fill="#4da6e0"/><circle cx="30" cy="20" r="2" fill="#4da6e0"/><circle cx="38" cy="20" r="2" fill="#4da6e0"/>`)},
+{ar:"حَافِلَةٌ",la:"Haafilatun",id:"Bus",s:sv(`<rect x="3" y="8" width="58" height="24" rx="5" fill="#f5c542" ${st}/><rect x="8" y="12" width="10" height="8" fill="#cfeaff"/><rect x="21" y="12" width="10" height="8" fill="#cfeaff"/><rect x="34" y="12" width="10" height="8" fill="#cfeaff"/><rect x="48" y="12" width="9" height="14" fill="#cfeaff"/>${W(16)}${W(46)}`)},
+{ar:"سَيَّارَةُ الشُّرْطَةِ",la:"Sayyaaratusy syurthati",id:"Mobil polisi",s:sv(car("#fff",`<rect x="27" y="8" width="5" height="5" fill="#e0333d"/><rect x="32" y="8" width="5" height="5" fill="#2f6fe0"/><rect x="6" y="24" width="52" height="3" fill="#2f6fe0"/>`))},
+{ar:"قَارِبٌ",la:"Qaaribun",id:"Perahu",s:sv(`<path d="M8 30h48l-6 7H14z" fill="#8a5a2b" ${st}/><path d="M30 5v25" ${st}/><path d="M32 7l16 20H32z" fill="#fff" ${st}/><path d="M28 11L16 27h12z" fill="#f5a623" ${st}/>`)}];
+(()=>{
+const SH='<defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
+const O='stroke="#37474f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+const S=c=>`<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg">${SH}<ellipse cx="32" cy="37.5" rx="26" ry="2" fill="#0002"/>${c}</svg>`;
+const B=(d,f)=>`<path d="${d}" fill="${f}" ${O}/><path d="${d}" fill="url(#sh)"/>`;
+const Wh=(x,y=31,r=5.5)=>`<circle cx="${x}" cy="${y}" r="${r+1}" fill="#263238"/><g class="wh" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="${r}" fill="#37474f"/><circle cx="${x}" cy="${y}" r="${r*.6}" fill="#cfd8dc"/><path d="M${x-r*.6} ${y}H${x+r*.6}M${x} ${y-r*.6}V${y+r*.6}" stroke="#78909c" stroke-width="1"/><circle cx="${x}" cy="${y}" r="1.2" fill="#455a64"/></g>`;
+const P=(x,y,d=0)=>`<circle class="puff" style="animation-delay:${d}s" cx="${x}" cy="${y}" r="2.2" fill="#fff"/>`+`<circle class="puff" style="animation-delay:${d+.8}s" cx="${x}" cy="${y}" r="2" fill="#fff"/>`;
+const win=(d)=>`<path d="${d}" fill="#bfe6ff" stroke="#37474f" stroke-width="1"/>`;
+const bob=c=>`<g class="bob">${c}</g>`;
+const sea=`<g class="wv"><path d="M-8 35Q-4 32 0 35T8 35T16 35T24 35T32 35T40 35T48 35T56 35T64 35T72 35V41H-8Z" fill="#6ec1f0" opacity=".9"/></g>`;
+const carB=f=>B("M5 31V24Q5 20.5 9 20L15 19L21 11.5Q22 10.5 24 10.5H38Q40 10.5 41.5 12L47 19L55 20.5Q59 21.5 59 25V31Z",f)+win("M22.5 13H30V19H18.5ZM33 13H38.5L43 19H33Z")+'<circle cx="56" cy="24" r="2" fill="#ffe66d"/><rect x="5" y="23" width="3" height="3" fill="#ffb74d"/>'+Wh(17)+Wh(47);
+const bw=x=>`<g class="wh" style="transform-origin:${x}px 29px"><circle cx="${x}" cy="29" r="8.5" fill="none" stroke="#37474f" stroke-width="2"/><path d="M${x-8.5} 29H${x+8.5}M${x} 20.5V37.5M${x-6} 23L${x+6} 35M${x-6} 35L${x+6} 23" stroke="#90a4ae" stroke-width=".7"/></g>`;
+V[0].s=S(bob(B("M10 18L5 6H13L20 16Z","#ff9f43")+B("M26 17L21 7H30L40 16Z","#7cc4f5")+B("M5 21Q5 15 20 15H48Q61 16 61 21Q61 26 48 27H20Q5 27 5 21Z","#fff")+'<path d="M52 15.6Q61 17 61 21Q61 25 52 26.4Z" fill="#ff9f43"/>'+[20,26,32,38,44].map(x=>`<circle cx="${x}" cy="20.5" r="2" fill="#bfe6ff" stroke="#37474f" stroke-width=".8"/>`).join('')+B("M27 23L21 35H32L42 24Z","#4da6e0")+'<g class="prop" style="transform-origin:62px 21px"><rect x="61" y="14" width="2" height="14" rx="1" fill="#546e7a"/></g>'));
+V[1].s=S(bob(carB("#ff6b5b")+P(3,30)));
+V[2].s=S(bob(B("M4 14Q4 12 6 12H40L52 21V31H4Z","#4fa3e8")+'<rect x="4" y="25" width="48" height="3" fill="#ffd54f"/>'+[9,19,29].map(x=>`<rect x="${x}" y="15" width="7" height="7" rx="1.5" fill="#bfe6ff" stroke="#37474f" stroke-width=".8"/>`).join('')+`<rect x="34" y="6" width="6" height="6" rx="1" fill="#ef5350" ${O}/><circle cx="49" cy="26" r="2" fill="#ffe66d"/>`+Wh(12,32,4)+Wh(27,32,4)+Wh(43,32,4)+P(37,5)));
+V[3].s=S(bob(bw(14)+bw(50)+'<path d="M14 29L24 14H40L28 29ZM24 14L28 29M40 14L50 29M14 29H28" fill="none" stroke="#ff5252" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12.5H28" stroke="#37474f" stroke-width="2.5" stroke-linecap="round"/><path d="M40 14L38 9H44" fill="none" stroke="#37474f" stroke-width="2" stroke-linecap="round"/><g class="wh" style="transform-origin:28px 29px"><path d="M28 24V34" stroke="#37474f" stroke-width="2"/><rect x="26" y="33" width="4" height="2" fill="#37474f"/></g>'));
+V[4].s=S(bob(Wh(14,30,7)+Wh(51,30,7)+B("M16 29L22 21H36L42 29Z","#4fa3e8")+B("M26 15Q26 13 29 13H38Q41 13 41 16V21H26Z","#ff6b5b")+'<path d="M16 20H30Q31 17 28 17H17Z" fill="#37474f"/><path d="M45 12L51 30M45 12H39" stroke="#37474f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="47" cy="15" r="2.3" fill="#ffe66d" stroke="#37474f" stroke-width=".8"/><rect x="6" y="28" width="11" height="3" rx="1.5" fill="#90a4ae"/>'+P(5,29)));
+V[5].s=S(bob(B("M2 7H38V31H2Z","#ffb347")+'<path d="M2 17H38" stroke="#fff" stroke-width="2" opacity=".7"/>'+B("M38 13H50L60 22V31H38Z","#4fa3e8")+win("M42 16H49L55 22H42Z")+'<circle cx="58" cy="26" r="1.8" fill="#ffe66d"/><rect x="39" y="6" width="2" height="7" fill="#546e7a"/>'+Wh(11,31,5)+Wh(27,31,5)+Wh(50,31,5)+P(40,5)));
+V[6].s=S(bob(B("M3 25H61L53 35H11Z","#ef5350")+'<path d="M5 28H59" stroke="#fff" stroke-width="1.5"/>'+B("M15 25V16H45V25Z","#fff")+B("M22 16V10H38V16Z","#ffe0b2")+B("M28 10V4H34V10Z","#ffb347")+'<rect x="28" y="6" width="6" height="1.5" fill="#4da6e0"/>'+[19,26,33,40].map(x=>`<circle cx="${x}" cy="21" r="1.9" fill="#bfe6ff" stroke="#37474f" stroke-width=".7"/>`).join('')+P(31,3))+sea);
+V[7].s=S(bob(B("M3 9Q3 7 6 7H58Q61 7 61 10V31H3Z","#ffd54f")+'<rect x="3" y="24" width="58" height="3" fill="#ff9f43"/>'+[7,18,29,40].map(x=>win(`M${x} 11H${x+9}V19H${x}Z`)).join('')+win("M51 11H58V25H51Z")+'<circle cx="59" cy="28" r="1.6" fill="#fff"/>'+Wh(15)+Wh(47)));
+V[8].s=S(bob(carB("#fff")+'<path d="M5 25H59V28.5H5Z" fill="#2f6fe0"/><rect class="blk" x="27" y="6" width="6" height="4.5" rx="1" fill="#ff3b3b"/><rect class="blk2" x="33" y="6" width="6" height="4.5" rx="1" fill="#2f6fe0"/>'));
+V[9].s=S(bob(B("M6 28H58L51 36H13Z","#a1662f")+'<path d="M30 5V28" stroke="#5d4037" stroke-width="2"/>'+B("M32 6Q47 16 49 26H32Z","#fff")+B("M28 10Q18 18 14 26H28Z","#ffb347")+'<path d="M30 5L37 7L30 9Z" fill="#ef5350"/>')+sea);
+const cp="M5 31V24Q5 20.5 9 20L15 19L21 11.5Q22 10.5 24 10.5H38Q40 10.5 41.5 12L47 19L55 20.5Q59 21.5 59 25V31Z";
+const wd="M22.5 13H30V19H18.5ZM33 13H38.5L43 19H33Z";
+const tr='<g class="wv">'+[...Array(10)].map((_,k)=>`<rect x="${-8+8*k}" y="36" width="3.5" height="4" fill="#8d6e63"/>`).join('')+'</g><path d="M0 36.4H64M0 39H64" stroke="#78909c" stroke-width="1.3"/>';
+V[0].s=S(bob('<path d="M0 12H8M3 31H12" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>'+B("M7 20L3 6H10L18 16Z","#e53935")+B("M24 20L19 9H27L38 18Z","#90b4ce")+B("M4 22Q8 16 20 15H48Q58 15 63 21Q58 26 48 26H14Q6 26 4 22Z","#fff")+'<path d="M6 22.5H60" stroke="#e53935" stroke-width="1.3"/><path d="M54 16.5L59 19.5H53Z" fill="#1e3a5f"/>'+[16,21,26,31,36,41,46].map(x=>`<circle cx="${x}" cy="19.3" r="1.3" fill="#1e3a5f"/>`).join('')+B("M30 22L20 34H28L45 23Z","#6d9dc5")+'<ellipse cx="34" cy="28" rx="5" ry="2.3" fill="#78909c" stroke="#37474f" stroke-width="1"/><ellipse cx="38.5" cy="28" rx="1.2" ry="2" fill="#263238" class="prop" style="transform-origin:38.5px 28px"/>'));
+V[2].s=S(tr+bob('<path d="M0 6H64" stroke="#546e7a" stroke-width=".7"/><path d="M18 12L23 6.5L28 12M20 6.5H26" stroke="#37474f" stroke-width="1.3" fill="none"/>'+B("M4 14Q4 12 6 12H38Q47 12 53 21V31H4Z","#4fa3e8")+'<rect x="4" y="25" width="49" height="3" fill="#ffd54f"/>'+[8,18,28].map(x=>`<rect x="${x}" y="15" width="7" height="7" rx="1.5" fill="#bfe6ff" stroke="#37474f" stroke-width=".8"/>`).join('')+win("M38 14L45 14L49 20H38Z")+'<circle cx="51" cy="26" r="1.8" fill="#ffe66d"/>'+Wh(12,32,4)+Wh(27,32,4)+Wh(43,32,4)));
+V[4].s=S(bob(Wh(13,29,7)+Wh(51,29,7)+'<path d="M13 29L24 21H34L43 15M24 21L28 30H38" stroke="#37474f" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="25" y="22" width="13" height="9" rx="2" fill="#78909c" stroke="#37474f" stroke-width="1.3"/><path d="M28 24V29M31 24V29M34 24V29" stroke="#455a64" stroke-width="1"/>'+B("M27 14Q27 11.5 31 11.5H40Q44 11.5 44 15V19H27Z","#e53935")+'<path d="M12 19Q13 16 18 16H28V19.5H13Z" fill="#263238"/><path d="M45 14L51 29M44 13L42 9.5H47" stroke="#37474f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M45 10L51 14H45Z" fill="#bfe6ff" stroke="#37474f" stroke-width=".8"/><circle cx="48" cy="16.5" r="2" fill="#ffe66d" stroke="#37474f" stroke-width=".8"/><path d="M26 29H9" stroke="#b0bec5" stroke-width="3" stroke-linecap="round"/><path d="M6 22Q13 18 20 22M45 23Q51 19 57 23" stroke="#263238" stroke-width="1.8" fill="none"/>'+P(6,29)));
+V[6].s=S(bob(B("M2 24H58L63 24L55 35H9Z","#1f4e8c")+'<path d="M5 30.5H60" stroke="#ef5350" stroke-width="2"/>'+['#ef5350','#4da6e0','#ffd54f','#66bb6a','#ff9f43'].map((c,i)=>B(`M${5.5+i*5.8}24V19H${11.3+i*5.8}V24Z`,c)).join('')+['#ffd54f','#ef5350','#66bb6a','#4da6e0'].map((c,i)=>B(`M${8.5+i*5.8}19V14H${14.3+i*5.8}V19Z`,c)).join('')+B("M38 24V12H51V24Z","#fff")+'<path d="M36 12H53V9.5H36Z" fill="#cfd8dc" stroke="#37474f" stroke-width="1"/><path d="M40 14H49V17H40Z" fill="#1e3a5f"/><path d="M44 9.5V3M41 5H47" stroke="#37474f" stroke-width="1.2"/><path d="M41 19H49" stroke="#90a4ae"/>')+sea);
+V[7].s=S(bob(B("M3 9Q3 7 6 7H58Q61 7 61 10V31H3Z","#ffd54f")+'<rect x="3" y="24" width="58" height="3" fill="#ff9f43"/>'+[7,17,27,37].map(x=>win(`M${x} 11H${x+8}V19H${x}Z`)).join('')+'<rect x="47" y="9" width="12" height="22" rx="1.5" fill="#fff" stroke="#37474f" stroke-width="1.2"/><path d="M49 11H57V19H49Z" fill="#bfe6ff" stroke="#37474f" stroke-width=".8"/><path d="M53 9V31" stroke="#37474f" stroke-width=".7"/><text x="53" y="25" text-anchor="middle" font-family="Arial" font-weight="900" font-size="5" fill="#d84315">BUS</text><circle cx="60" cy="28" r="1.4" fill="#ffe66d"/>'+Wh(15)+Wh(47)));
+V[8].s=S(bob(B(cp,"#fff")+'<path d="M5 27.5H59V31H5Z" fill="#2f6fe0"/>'+win(wd)+'<rect x="26" y="8" width="14" height="3" rx="1" fill="#263238"/><rect class="blk" x="26.5" y="5.5" width="6" height="3.5" rx="1" fill="#ff3b3b"/><rect class="blk2" x="33.5" y="5.5" width="6" height="3.5" rx="1" fill="#2f6fe0"/><path d="M20.5 20V27.5H42V20" fill="none" stroke="#37474f" stroke-width=".7"/><text x="31.2" y="25.6" text-anchor="middle" font-family="Arial" font-weight="900" font-size="4.6" fill="#1b3a8a">POLISI</text><circle cx="56" cy="24" r="2" fill="#ffe66d"/>'+Wh(17)+Wh(47)));
+V[2].s=S(tr+bob('<path d="M0 5H64" stroke="#546e7a" stroke-width=".7"/><path d="M16 11L21 5.5L26 11M18 5.5H24" stroke="#37474f" stroke-width="1.3" fill="none"/>'+B("M2 13Q2 11 4 11H40Q53 11 62 24V31H2Z","#eef3f7")+'<path d="M2 25H60.5L62 27V31H2Z" fill="#2f6fe0"/><path d="M2 23H59" stroke="#e53935" stroke-width="1.2"/>'+[5,13,21,29].map(x=>`<rect x="${x}" y="14" width="6.5" height="6" rx="1.2" fill="#1e3a5f" stroke="#37474f" stroke-width=".7"/><path d="M${x+.8} 14.8H${x+3}" stroke="#fff" stroke-width=".8" opacity=".6"/>`).join('')+'<rect x="36" y="13" width="5" height="13" rx="1" fill="#cfd8dc" stroke="#37474f" stroke-width=".8"/><path d="M43 13.5H51L58 22H45Z" fill="#1e3a5f" stroke="#37474f" stroke-width=".8"/><path d="M45 15L49 15" stroke="#fff" stroke-width=".8" opacity=".6"/><circle cx="60.5" cy="26" r="1.6" fill="#ffe66d"/><path d="M5 31H56V34.5H5Z" fill="#455a64" stroke="#263238" stroke-width="1" stroke-linejoin="round"/><rect x="8" y="32" width="11" height="3.5" rx="1" fill="#37474f"/><rect x="38" y="32" width="11" height="3.5" rx="1" fill="#37474f"/>'));
+const inn=s=>s.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+const wrap=(bg,i,fr='')=>`<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg"><clipPath id="rc"><rect width="64" height="40" rx="5"/></clipPath><g clip-path="url(#rc)">${bg}${i}${fr}</g></svg>`;
+const sky=(a,b,id)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="64" height="40" fill="url(#${id})"/>`;
+const sun='<circle cx="55" cy="8" r="7" fill="#ffe082" opacity=".35"/><circle cx="55" cy="8" r="4.5" fill="#ffe082"/>';
+const hills='<path d="M0 30Q10 20 22 27T44 25T64 28V36H0Z" fill="#9ccc9c"/><path d="M0 32Q14 25 30 31T64 30V36H0Z" fill="#7cb87c"/>';
+const road='<rect y="33" width="64" height="7" fill="#5f6d76"/><path d="M0 33.3H64" stroke="#eceff1" stroke-width=".8"/><g class="wv">'+[...Array(10)].map((_,k)=>`<rect x="${-8+8*k}" y="37.5" width="4" height="1" fill="#fff"/>`).join('')+'</g>';
+const wave=(y,c)=>`<g class="wv"><path d="M-8 ${y}Q-4 ${y-3} 0 ${y}`+[8,16,24,32,40,48,56,64,72].map(x=>`T${x} ${y}`).join('')+`V41H-8Z" fill="${c}" opacity=".85"/></g>`;
+const cld=(x,y,k=1,d=0)=>`<g class="cl" style="animation-delay:${d}s"><g transform="translate(${x} ${y}) scale(${k})" fill="#fff" opacity=".95"><ellipse rx="7" ry="3"/><circle cx="-3" cy="-2" r="3.2"/><circle cx="2" cy="-3" r="4"/><circle cx="6" cy="-1" r="2.6"/></g></g>`;
+const sh0='<ellipse cx="32" cy="37.5" rx="26" ry="2" fill="#0002"/>';
+const pl=inn(V[0].s).replace(sh0,'');
+V[0].s=wrap(sky('#4f9de0','#cfeaff','sk0')+sun+cld(12,8,1,0)+cld(46,32,1.2,1)+cld(8,33,.9,2),pl,cld(30,35,1.3,.5)+cld(58,22,.7,1.5));
+V[2].s=wrap(sky('#bfe6ff','#eaf7ff','sk1')+sun+hills,inn(S(tr+bob('<path d="M0 5H64" stroke="#546e7a" stroke-width=".7"/><path d="M16 11L21 5.5L26 11M18 5.5H24" stroke="#37474f" stroke-width="1.3" fill="none"/>'+B("M2 13Q2 11 4 11H40Q53 11 62 24V33.4H2Z","#eef3f7")+'<path d="M2 27H61.4L62 29V33.4H2Z" fill="#2f6fe0"/><path d="M2 24.5H59" stroke="#e53935" stroke-width="1.2"/>'+[5,13,21,29].map(x=>`<rect x="${x}" y="14.5" width="6.5" height="6.5" rx="1.2" fill="#1e3a5f" stroke="#37474f" stroke-width=".7"/>`).join('')+'<rect x="36" y="13.5" width="5" height="14" rx="1" fill="#cfd8dc" stroke="#37474f" stroke-width=".8"/><path d="M43 14H51L58 22.5H45Z" fill="#1e3a5f" stroke="#37474f" stroke-width=".8"/><circle cx="60.5" cy="27.5" r="1.5" fill="#ffe66d"/><path d="M3 33.4H58V34.6H3Z" fill="#455a64"/>'+[8,15,24,31,40,47,54].map(x=>Wh(x,33.9,2.5)).join('')))));
+['1','4','5','7','8'].forEach(i=>{V[i].s=wrap(sky('#8fd0f5','#e3f4fd','sk3')+sun+hills+road,inn(V[i].s))});
+[[6,31],[9,32]].forEach(([i,y])=>{V[i].s=wrap(sky('#8fd0f5','#e3f4fd','sk2')+sun+'<rect y="27" width="64" height="13" fill="#2e8fd0"/>'+cld(14,9,.8,0)+cld(40,13,.6,1),inn(V[i].s).replace(sh0,''),wave(y,'#4aa8e8'))});
+V[6].s=V[6].s.replace('<path d="M44 9.5V3M41 5H47" stroke="#37474f" stroke-width="1.2"/>','<path d="M44 9.5V1.8" stroke="#37474f" stroke-width="1.2" stroke-linecap="round"/><path d="M44.4 2.2Q47.5 .6 51 2.4Q47.5 4.2 44.4 4Z" fill="#ef5350" stroke="#37474f" stroke-width=".5"/>');
+V[7].s=V[7].s.replace('<text x="53" y="25" text-anchor="middle" font-family="Arial" font-weight="900" font-size="5" fill="#d84315">BUS</text>','<text x="26" y="23.2" text-anchor="middle" font-family="Arial" font-weight="900" font-size="5.2" letter-spacing=".8" fill="#d84315">BUS</text>');
+})();
+const $=s=>document.querySelector(s),app=$('#app');
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let G,timer=null,locked=true;
+const stopT=()=>{if(timer){clearInterval(timer);timer=null}};
+let pick=[null,null];
+
+function setup(){
+ stopT();
+ app.innerHTML=`<h1><span class="ar">سِبَاقُ الْمَرْكَبَاتِ</span><br>SIBAAQUL MARKABATI · Balap Kendaraan</h1>
+ <div class="card" style="text-align:center">Dua pemain bergantian menjawab nama kendaraan dalam Bahasa Arab. Jawaban benar = maju 1 langkah. Waktu 10 detik!</div>
+ <div class="row">${[0,1].slice(0,M).map(p=>`<div class="card p${p}"><b>${p?'Pemain 2':'Pemain 1'}</b><input id="n${p}" maxlength="14" placeholder="Nama ${p?'Pemain 2':'Pemain 1'}" value="${p?'Pemain 2':'Pemain 1'}">
+ <div style="margin-top:8px">Pilih kendaraan:</div><div class="grid">${V.map((v,i)=>`<div class="vb ${pick[p]===i?'sel':''}" data-p="${p}" data-i="${i}">${v.s}${v.id}</div>`).join('')}</div></div>`).join('')}</div>
+ <div style="text-align:center"><button class="main" id="go" ${pick[0]!==null&&(M==1||pick[1]!==null)?'':'disabled'}>🏁 Mulai Balapan</button> <button class="main" id="bk" style="background:#cfd8dc">⬅ Kembali</button></div>`;
+ app.onclick=e=>{const b=e.target.closest('.vb');if(b){pick[+b.dataset.p]=+b.dataset.i;const n=[$('#n0').value,($('#n1')||{}).value];setup();$('#n0').value=n[0];if($('#n1'))$('#n1').value=n[1]}
+  if(e.target.id==='go')start();if(e.target.id==='bk')mode()};
+}
+function start(){
+ G={n:[$('#n0').value.trim()||'Pemain 1',($('#n1')?$('#n1').value.trim():'')||'Pemain 2'],v:[...pick],prog:[0,0],ok:[0,0],bad:[0,0],r:0,t:0,qs:sh([...Array(10).keys()])};
+ app.onclick=null;
+ app.innerHTML=`<h1><span class="ar">سِبَاقُ الْمَرْكَبَاتِ</span></h1><div class="card">${[0,1].slice(0,M).map(p=>`<div class="nm"><span>${p?'🔵':'🟢'} ${esc(G.n[p])}</span><span id="pg${p}">0/10</span></div><div class="lane l${p}"><div class="start">START</div><div class="fin">F</div><div class="car" id="c${p}">${V[G.v[p]].s}</div></div>`).join('')}</div><div class="card q" id="qp"></div>`;
+ turn();
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function move(p){$('#c'+p).style.left=`calc(30px + (100% - 130px) * ${G.prog[p]/10})`;$('#pg'+p).textContent=G.prog[p]+'/10'}
+function turn(){
+ stopT();locked=false;
+ const p=G.t,qi=G.qs[G.r],o=sh([qi,...sh([...Array(10).keys()].filter(x=>x!==qi)).slice(0,3)]);G.cur={qi,o};G.left=10;
+ $('#qp').innerHTML=`<div><b>Ronde ${G.r+1}/10</b> · Giliran: <b style="color:${p?'#2a6fb5':'#2f8f58'}">${p?'🔵':'🟢'} ${esc(G.n[p])}</b></div>
+ <div class="tm" id="tm"><i style="width:100%"></i></div><div id="tl">⏱ 10</div>
+ <div class="pic">${V[qi].s}</div><p><b>Apa bahasa Arab dari kendaraan pada gambar?</b></p>
+ <div class="opts">${o.map(x=>`<button class="opt" data-x="${x}">${V[x].ar}</button>`).join('')}</div><div id="fb"></div>`;
+ $('#qp').onclick=e=>{const b=e.target.closest('.opt');if(b&&!locked)answer(+b.dataset.x)};
+ timer=setInterval(()=>{G.left--;$('#tl').textContent='⏱ '+G.left;$('#tm i').style.width=G.left*10+'%';$('#tm').classList.toggle('low',G.left<=3);if(G.left<=0)answer(-1)},1000);
+}
+function answer(x){
+ if(locked)return;locked=true;stopT();
+ const p=G.t,qi=G.cur.qi,good=x===qi,v=V[qi];
+ if(good){G.prog[p]++;G.ok[p]++;move(p)}else G.bad[p]++;
+ document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.x===qi)b.classList.add('ok');else if(+b.dataset.x===x)b.classList.add('no')});
+ const fin=G.prog[p]>=10;
+ $('#fb').innerHTML=`<div class="fb"><b>${good?'✅ Benar! Kendaraan maju 1 langkah.':(x<0?'⏰ Waktu habis! Kendaraan tetap.':'❌ Belum tepat. Kendaraan tetap.')}</b><div class="ar" style="font-size:1.8rem">${v.ar}</div>${v.la} = ${v.id}</div><p><button class="main" id="nx">${fin?'🏆 Lihat Hasil':'Lanjut ➜'}</button></p>`;
+ $('#nx').onclick=()=>{if(fin||(G.t===M-1&&G.r===9))return result();if(G.t===0&&M===2)G.t=1;else{G.t=0;G.r++}turn()};
+}
+function result(){
+ stopT();
+ if(M==1)return solo();const [a,b]=G.prog;let w=a>b?0:b>a?1:-1;
+ const msg=w<0?'🤝 HASIL SERI! Kalian sama-sama hebat!':'SELAMAT! KAMU PEMENANG BALAPAN!';
+ app.innerHTML=`<h1>Hasil Balapan</h1><div class="card win"><div class="flag"></div>${w>=0?`<div class="bounce">${V[G.v[w]].s}</div><h2>🏆 ${esc(G.n[w])}</h2>`:''}<h2>${msg}</h2>${w>=0?`<p>${esc(G.n[1-w])}: Hebat sudah berusaha! Terus semangat belajar Bahasa Arab, kamu pasti bisa lebih baik! 💪</p>`:'<p>Terus semangat belajar Bahasa Arab!</p>'}<div class="flag"></div></div>
+ <div class="card"><table><tr><th></th><th>${esc(G.n[0])}</th><th>${esc(G.n[1])}</th></tr>
+ <tr><td>Kendaraan</td>${[0,1].map(p=>`<td>${V[G.v[p]].id}</td>`).join('')}</tr>
+ <tr><td>Benar</td><td>${G.ok[0]}</td><td>${G.ok[1]}</td></tr><tr><td>Salah</td><td>${G.bad[0]}</td><td>${G.bad[1]}</td></tr>
+ <tr><td>Progres</td><td>${a}/10</td><td>${b}/10</td></tr></table></div>
+ <div class="card"><b>Kosakata hari ini</b><table>${V.map(v=>`<tr><td class="ar" style="font-size:1.3rem">${v.ar}</td><td>${v.la}</td><td>${v.id}</td></tr>`).join('')}</table></div>
+ <div style="text-align:center"><button class="main" id="again">🔁 Main Lagi</button></div>`;
+ $('#again').onclick=mode;
+}
+let M=2;
+function mode(){stopT();pick=[null,null];app.onclick=e=>{const b=e.target.closest('[data-m]');if(b){M=+b.dataset.m;setup()}};
+app.innerHTML=`<h1><span class="ar">سِبَاقُ الْمَرْكَبَاتِ</span><br>SIBAAQUL MARKABATI · Balap Kendaraan</h1><div style="text-align:center;font-size:.72rem;opacity:.75;margin:-2px 0 6px">Nama : Hanin Khoiriyah - NIM : MP028 - Prodi : MPI</div><div class="card" style="text-align:center"><p><b>Mau main sendiri atau duel?</b></p><button class="main" data-m="1" style="margin:6px">🚗 Main Sendiri</button><button class="main" data-m="2" style="margin:6px;background:#a9cdf0">🏁 Duel Berdua</button></div><div class="card" style="display:flex;gap:4px;justify-content:center;overflow:hidden">${V.slice(0,5).map(v=>`<div style="width:18%">${v.s}</div>`).join('')}</div>`}
+function solo(){const a=G.prog[0];
+app.innerHTML=`<h1>Hasil Balapan</h1><div class="card win"><div class="flag"></div><div class="bounce">${V[G.v[0]].s}</div><h2>${a>=10?'🏆 SELAMAT! KAMU SAMPAI GARIS FINIS!':'Kerja bagus, '+esc(G.n[0])+'!'}</h2><p>${a>=7?'Hebat sekali! Pertahankan ya! 🌟':'Ayo coba lagi, kamu pasti bisa lebih baik! 💪'}</p><div class="flag"></div></div><div class="card"><table><tr><td>Kendaraan</td><td>${V[G.v[0]].id}</td></tr><tr><td>Benar</td><td>${G.ok[0]}</td></tr><tr><td>Salah</td><td>${G.bad[0]}</td></tr><tr><td>Progres</td><td>${a}/10</td></tr></table></div><div class="card"><b>Kosakata</b><table>${V.map(v=>`<tr><td class="ar" style="font-size:1.3rem">${v.ar}</td><td>${v.la}</td><td>${v.id}</td></tr>`).join('')}</table></div><div style="text-align:center"><button class="main" id="again">🔁 Main Lagi</button></div>`;
+$('#again').onclick=mode}
+mode();
+</script></body></html>
